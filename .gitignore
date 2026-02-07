@@ -1,34 +1,113 @@
-# Gradle files
-.gradle/
-build/
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sürpriz 🎁</title>
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+    overflow: hidden;
+    text-align: center;
+}
 
-# Local configuration file (sdk path, etc)
-local.properties
+h1 {
+    font-size: 2rem;
+    color: #b30059;
+    margin-bottom: 20px;
+}
 
-# Log/OS Files
-*.log
+#gift {
+    font-size: 80px;
+    cursor: pointer;
+    transition: transform 0.3s;
+}
 
-# Android Studio generated files and folders
-captures/
-.externalNativeBuild/
-.cxx/
-*.aab
-*.apk
-output-metadata.json
+#gift:hover {
+    transform: scale(1.2);
+}
 
-# IntelliJ
-*.iml
-.idea/
-misc.xml
-deploymentTargetDropDown.xml
-render.experimental.xml
+#message {
+    display: none;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 1.8rem;
+    color: #fff;
+    text-shadow: 2px 2px 5px rgba(0,0,0,0.3);
+    padding: 10px;
+    background: rgba(0,0,0,0.2);
+    border-radius: 15px;
+    max-width: 90%;
+    line-height: 1.4;
+    z-index: 10;
+}
 
-# Keystore files
-*.jks
-*.keystore
+.rose {
+    position: absolute;
+    top: -50px;
+    font-size: 25px;
+    animation: fall linear forwards;
+    pointer-events: none;
+}
 
-# Google Services (e.g. APIs or Firebase)
-google-services.json
+@keyframes fall {
+    to {
+        transform: translateY(110vh);
+        opacity: 0;
+    }
+}
 
-# Android Profiling
-*.hprof
+@media (max-width: 600px) {
+    h1 { font-size: 1.5rem; }
+    #message { font-size: 1.2rem; }
+    .rose { font-size: 20px; }
+}
+</style>
+</head>
+<body>
+
+<h1>Sana bir hediyem var 🎁</h1>
+<div id="gift">🎁</div>
+<div id="message">Seni çok seviyorum ❤️<br>Sevgililer Günümüz Kutlu Olsun 💖</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+    const gift = document.getElementById("gift");
+    const message = document.getElementById("message");
+
+    function createRose() {
+        const rose = document.createElement("div");
+        rose.classList.add("rose");
+        rose.textContent = "🌹";
+        rose.style.left = Math.random() * 100 + "vw";
+        rose.style.animationDuration = (2 + Math.random() * 3) + "s";
+        rose.style.fontSize = (15 + Math.random() * 20) + "px";
+        document.body.appendChild(rose);
+
+        setTimeout(() => rose.remove(), 5000);
+    }
+
+    function openGift() {
+        message.style.display = "block";
+        for (let i = 0; i < 50; i++) {
+            createRose();
+        }
+    }
+
+    gift.addEventListener("click", openGift);
+    gift.addEventListener("touchstart", openGift);
+});
+</script>
+
+</body>
+</html>
